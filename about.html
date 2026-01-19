@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Ministry | Comfort Vitashie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,900&family=Inter:wght@200;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              azure: "#007FFF",
+              blush: "#FE828C",
+              pearl: "#FBFCF8",
+              honeysuckle: "#D64161",
+              sapphire: "#051A3A",
+              gold: "#D4AF37",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #030712;
+        color: #fbfcf8;
+        transition: background-color 0.5s ease;
+      }
+      .text-outline-gold {
+        -webkit-text-stroke: 1px rgba(214, 65, 97, 0.3);
+        color: transparent;
+      }
+      .gold-thread {
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10L90 90M90 10L10 90' stroke='%23FE828C' stroke-opacity='0.08' fill='none'/%3E%3C/svg%3E");
+      }
+      .italian-arch {
+        border-radius: 500px 500px 0 0;
+        overflow: hidden;
+        border: 1px solid rgba(254, 130, 140, 0.2);
+      }
+      .nav-blur {
+        backdrop-filter: blur(15px);
+        background: rgba(3, 7, 18, 0.8);
+      }
+
+      /* Hamburger Menu Lines */
+      .burger-line {
+        width: 24px;
+        height: 2px;
+        background-color: white;
+        display: block;
+        transition: all 0.3s ease;
+      }
+      .burger-active .line-1 {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .burger-active .line-2 {
+        opacity: 0;
+      }
+      .burger-active .line-3 {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      /* Mobile Menu Staggered Animation */
+      #mobile-menu {
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+      #mobile-menu.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .mobile-link {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+      }
+      #mobile-menu.active .mobile-link {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .mobile-link:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      .mobile-link:nth-child(2) {
+        transition-delay: 0.2s;
+      }
+      .mobile-link:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      .mobile-link:nth-child(4) {
+        transition-delay: 0.4s;
+      }
+      .mobile-link:nth-child(5) {
+        transition-delay: 0.5s;
+      }
+      .mobile-link:nth-child(6) {
+        transition-delay: 0.6s;
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased overflow-x-hidden gold-thread">
+    <nav class="fixed w-full z-[150] nav-blur border-b border-white/5">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-4">
+          <div class="w-8 h-[1px] bg-honeysuckle hidden sm:block"></div>
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img
+              src="images/logo.png"
+              alt="CVM Logo"
+              class="h-10 md:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <span
+              class="text-xl md:text-2xl font-serif font-black tracking-[0.2em] text-white uppercase"
+            >
+              Comfort <span class="text-honeysuckle italic">V.</span>
+            </span>
+          </a>
+        </div>
+
+        <div
+          class="hidden lg:flex items-center space-x-10 text-[10px] uppercase tracking-[0.4em] font-medium text-white/70"
+        >
+          <a href="index.html" class="hover:text-honeysuckle transition-all"
+            >Home</a
+          >
+          <a href="about.html" class="text-honeysuckle">The Ministry</a>
+          <a href="music.html" class="hover:text-honeysuckle transition-all"
+            >My Music</a
+          >
+          <a href="gallery.html" class="hover:text-honeysuckle transition-all"
+            >Gallery</a
+          >
+          <a href="connect.html" class="hover:text-honeysuckle transition-all"
+            >Connect</a
+          >
+          <a
+            href="partner.html"
+            class="bg-honeysuckle/10 border border-honeysuckle/40 px-6 py-2 hover:bg-honeysuckle hover:text-white transition-all"
+            >Partner</a
+          >
+        </div>
+
+        <button
+          id="menu-btn"
+          class="lg:hidden flex flex-col gap-[6px] p-2 focus:outline-none z-[200]"
+        >
+          <span class="burger-line line-1"></span>
+          <span class="burger-line line-2"></span>
+          <span class="burger-line line-3"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-sapphire/95 backdrop-blur-xl z-[140] flex flex-col items-center justify-center space-y-8"
+    >
+      <a
+        href="index.html"
+        class="mobile-link text-4xl font-serif italic text-white hover:text-honeysuckle"
+        >Home</a
+      >
+      <a
+        href="about.html"
+        class="mobile-link text-4xl font-serif italic text-honeysuckle"
+        >The Ministry</a
+      >
+      <a
+        href="music.html"
+        class="mobile-link text-4xl font-serif italic text-white hover:text-honeysuckle"
+        >My Music</a
+      >
+      <a
+        href="gallery.html"
+        class="mobile-link text-4xl font-serif italic text-white hover:text-honeysuckle"
+        >Gallery</a
+      >
+      <a
+        href="connect.html"
+        class="mobile-link text-4xl font-serif italic text-white hover:text-honeysuckle"
+        >Connect</a
+      >
+      <a
+        href="partner.html"
+        class="mobile-link text-sm tracking-[0.3em] uppercase text-honeysuckle border border-honeysuckle/30 px-10 py-3"
+        >Partner</a
+      >
+    </div>
+
+    <header class="relative pt-48 pb-24 overflow-hidden">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 relative z-10 text-center"
+      >
+        <h2
+          class="text-honeysuckle font-bold tracking-[0.8em] text-[10px] uppercase mb-4"
+          data-aos="fade-down"
+        >
+          Establish the Altar
+        </h2>
+        <h1
+          class="font-serif text-6xl md:text-9xl text-white mb-6"
+          data-aos="fade-up"
+        >
+          The <span class="italic text-outline-gold">Mandate</span>
+        </h1>
+        <div class="w-20 h-[1px] bg-white/20 mx-auto"></div>
+      </div>
+    </header>
+
+    <section class="py-24 md:py-32 bg-white text-sapphire">
+      <div class="max-w-screen-2xl mx-auto px-6 md:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          <div class="lg:col-span-5" data-aos="fade-right">
+            <div class="italian-arch relative group shadow-2xl">
+              <img
+                src="images/comfort1.jpg"
+                class="w-full h-[600px] object-cover"
+                alt="Comfort Vitashie Ministry"
+              />
+              <div
+                class="absolute inset-0 bg-honeysuckle/10 mix-blend-multiply"
+              ></div>
+            </div>
+            <p class="mt-8 font-serif italic text-xl text-center">
+              "Worship is not a performance; it is a return to the Father's
+              heart."
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 lg:pl-12" data-aos="fade-up">
+            <h3
+              class="text-honeysuckle font-bold tracking-[0.4em] text-[10px] uppercase mb-6"
+            >
+              Prophetic Voice
+            </h3>
+            <h2 class="font-serif text-4xl md:text-6xl mb-10 leading-tight">
+              Comfort Vitashie: <br />
+              <span class="italic text-sapphire/40">A Vessel of Intimacy.</span>
+            </h2>
+
+            <div
+              class="space-y-8 text-sapphire/70 font-light leading-loose text-base md:text-lg"
+            >
+              <p>
+                Comfort Vitashie is a globally recognized prophetic worship
+                artist whose ministry is defined by a deep commitment to the
+                presence of God. Born into a lineage of faith, her journey began
+                in the quiet pews of local chapels where she discovered that
+                sound could be a bridge between the earthly and the divine.
+              </p>
+              <p>
+                Her ministry, **Comfort Vitashie Ministries (CVM)**, was birthed
+                from a season of intense personal consecration. Today, she
+                facilitates atmospheres where the Holy Spirit moves with
+                liberty—leading thousands into transformative encounters with
+                Christ through "The TOWDAH Experience."
+              </p>
+              <div
+                class="grid grid-cols-2 gap-8 pt-10 border-t border-sapphire/10"
+              >
+                <div>
+                  <h4 class="font-serif text-2xl mb-2 italic">Vision</h4>
+                  <p class="text-xs tracking-wide leading-relaxed">
+                    To raise a generation of worshippers who function from the
+                    place of deep intimacy and prophetic authority.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="font-serif text-2xl mb-2 italic">Mission</h4>
+                  <p class="text-xs tracking-wide leading-relaxed">
+                    Restoring the global altar of worship through pure sound,
+                    teaching, and the demonstration of the Spirit's power.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-black">
+      <div class="max-w-screen-2xl mx-auto px-6 md:px-10 text-center mb-20">
+        <h2 class="font-serif text-4xl md:text-6xl text-white">
+          Our Core <span class="italic text-honeysuckle">Altars</span>
+        </h2>
+      </div>
+
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-1px bg-white/10"
+      >
+        <div
+          class="bg-black p-12 hover:bg-sapphire/20 transition-all duration-500"
+          data-aos="fade-up"
+        >
+          <span class="text-honeysuckle font-serif text-4xl italic mb-6 block"
+            >01</span
+          >
+          <h4
+            class="text-white tracking-[0.3em] uppercase text-xs font-bold mb-4"
+          >
+            Purity
+          </h4>
+          <p class="text-white/40 text-sm leading-relaxed">
+            Sound that is untainted by the world's systems, focused solely on
+            the glorification of Jesus Christ.
+          </p>
+        </div>
+        <div
+          class="bg-black p-12 hover:bg-sapphire/20 transition-all duration-500"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <span class="text-honeysuckle font-serif text-4xl italic mb-6 block"
+            >02</span
+          >
+          <h4
+            class="text-white tracking-[0.3em] uppercase text-xs font-bold mb-4"
+          >
+            Prophetic
+          </h4>
+          <p class="text-white/40 text-sm leading-relaxed">
+            Flowing in the current of the Spirit to speak what the Father is
+            saying in the "now."
+          </p>
+        </div>
+        <div
+          class="bg-black p-12 hover:bg-sapphire/20 transition-all duration-500"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <span class="text-honeysuckle font-serif text-4xl italic mb-6 block"
+            >03</span
+          >
+          <h4
+            class="text-white tracking-[0.3em] uppercase text-xs font-bold mb-4"
+          >
+            Excellence
+          </h4>
+          <p class="text-white/40 text-sm leading-relaxed">
+            Presenting a sacrifice that is well-prepared, reflecting the majesty
+            of the Kingdom.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-16 bg-black border-t border-white/5">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-10"
+      >
+        <div
+          class="text-[9px] tracking-[0.4em] text-white/20 uppercase font-bold order-3 md:order-1"
+        >
+          © 2026 Comfort Vitashie Ministries
+        </div>
+        <div
+          class="font-serif text-3xl md:text-4xl tracking-tighter order-1 md:order-2"
+        >
+          C<span class="text-honeysuckle italic">V</span>M
+        </div>
+        <div
+          class="flex gap-8 text-white/40 text-[9px] uppercase tracking-widest font-bold order-2 md:order-3"
+        >
+          <a href="#" class="hover:text-honeysuckle transition-all"
+            >Instagram</a
+          >
+          <a href="#" class="hover:text-honeysuckle transition-all">YouTube</a>
+          <a href="#" class="hover:text-honeysuckle transition-all">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const body = document.body;
+
+      menuBtn.addEventListener("click", () => {
+        const isActive = mobileMenu.classList.toggle("active");
+        menuBtn.classList.toggle("burger-active");
+        body.style.overflow = isActive ? "hidden" : "auto";
+      });
+
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+          menuBtn.classList.remove("burger-active");
+          body.style.overflow = "auto";
+        });
+      });
+    </script>
+  </body>
+</html>

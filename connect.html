@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect | Comfort Vitashie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,900&family=Inter:wght@200;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              azure: "#007FFF",
+              blush: "#FE828C",
+              pearl: "#FBFCF8",
+              honeysuckle: "#D64161",
+              sapphire: "#051A3A",
+              gold: "#D4AF37",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #030712;
+        color: #fbfcf8;
+      }
+      .text-outline-gold {
+        -webkit-text-stroke: 1px rgba(214, 65, 97, 0.3);
+        color: transparent;
+      }
+      .nav-blur {
+        backdrop-filter: blur(15px);
+        background: rgba(3, 7, 18, 0.8);
+      }
+      .gold-thread {
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10L90 90M90 10L10 90' stroke='%23FE828C' stroke-opacity='0.08' fill='none'/%3E%3C/svg%3E");
+      }
+      .pearl-input {
+        background: transparent !important;
+        border-bottom: 1px solid rgba(5, 26, 58, 0.2) !important;
+        color: #051a3a !important;
+        transition: all 0.4s ease;
+      }
+      .pearl-input:focus {
+        outline: none;
+        border-bottom-color: #d64161 !important;
+      }
+      .pearl-input::placeholder {
+        color: rgba(5, 26, 58, 0.4);
+      }
+      .burger-line {
+        width: 24px;
+        height: 2px;
+        background-color: white;
+        display: block;
+        transition: all 0.3s ease;
+      }
+      .burger-active .line-1 {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .burger-active .line-2 {
+        opacity: 0;
+      }
+      .burger-active .line-3 {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+      #mobile-menu {
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+      #mobile-menu.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased overflow-x-hidden gold-thread">
+    <nav class="fixed w-full z-[150] nav-blur border-b border-white/5">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-4">
+          <div class="w-8 h-[1px] bg-honeysuckle hidden sm:block"></div>
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img
+              src="images/logo.png"
+              alt="CVM Logo"
+              class="h-10 md:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-110"
+            />
+            <span
+              class="text-xl md:text-2xl font-serif font-black tracking-[0.2em] text-white uppercase"
+            >
+              Comfort <span class="text-honeysuckle italic">V.</span>
+            </span>
+          </a>
+        </div>
+        <div
+          class="hidden lg:flex items-center space-x-10 text-[10px] uppercase tracking-[0.4em] font-medium text-white/70"
+        >
+          <a href="index.html" class="hover:text-honeysuckle transition-all"
+            >Home</a
+          >
+          <a href="about.html" class="hover:text-honeysuckle transition-all"
+            >The Ministry</a
+          >
+          <a href="music.html" class="hover:text-honeysuckle transition-all"
+            >My Music</a
+          >
+          <a href="gallery.html" class="hover:text-honeysuckle transition-all"
+            >Gallery</a
+          >
+          <a href="connect.html" class="text-honeysuckle">Connect</a>
+          <a
+            href="partner.html"
+            class="bg-honeysuckle/10 border border-honeysuckle/40 px-6 py-2 hover:bg-honeysuckle hover:text-white transition-all"
+            >Partner</a
+          >
+        </div>
+        <button
+          id="menu-btn"
+          class="lg:hidden flex flex-col gap-[6px] p-2 focus:outline-none z-[200]"
+        >
+          <span class="burger-line line-1"></span>
+          <span class="burger-line line-2"></span>
+          <span class="burger-line line-3"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-sapphire/95 backdrop-blur-xl z-[140] flex flex-col items-center justify-center space-y-8"
+    >
+      <a href="index.html" class="text-4xl font-serif italic text-white"
+        >Home</a
+      >
+      <a href="about.html" class="text-4xl font-serif italic text-white"
+        >The Ministry</a
+      >
+      <a href="music.html" class="text-4xl font-serif italic text-white"
+        >My Music</a
+      >
+      <a href="gallery.html" class="text-4xl font-serif italic text-white"
+        >Gallery</a
+      >
+      <a href="connect.html" class="text-4xl font-serif italic text-honeysuckle"
+        >Connect</a
+      >
+      <a
+        href="partner.html"
+        class="text-sm tracking-[0.3em] uppercase text-honeysuckle border border-honeysuckle/30 px-10 py-3"
+        >Partner</a
+      >
+    </div>
+
+    <header class="relative pt-48 pb-20 text-center">
+      <div class="max-w-screen-2xl mx-auto px-6 relative z-10">
+        <h2
+          class="text-honeysuckle font-bold tracking-[0.8em] text-[10px] uppercase mb-4"
+          data-aos="fade-down"
+        >
+          Invitations & Booking
+        </h2>
+        <h1
+          class="font-serif text-6xl md:text-8xl text-white mb-6"
+          data-aos="fade-up"
+        >
+          The <span class="italic text-outline-gold">Bridge</span>
+        </h1>
+      </div>
+    </header>
+
+    <section class="py-24 bg-pearl">
+      <div
+        class="max-w-screen-xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-20"
+      >
+        <div data-aos="fade-right" class="text-sapphire">
+          <h3 class="font-serif text-4xl mb-8 italic">Ministry Inquiries</h3>
+          <p class="text-sapphire/70 leading-loose mb-12 font-light text-lg">
+            Facilitating the move of the Spirit through sound and word. Please
+            provide your event details to initiate a ministry booking.
+          </p>
+
+          <div class="space-y-8 mb-16">
+            <div class="flex items-center gap-6 group">
+              <div
+                class="w-12 h-12 rounded-full border border-sapphire/10 flex items-center justify-center group-hover:bg-honeysuckle transition-all"
+              >
+                <i
+                  class="fa-solid fa-envelope text-honeysuckle group-hover:text-white"
+                ></i>
+              </div>
+              <div>
+                <p
+                  class="text-[9px] uppercase tracking-widest text-sapphire/40 font-bold"
+                >
+                  Email
+                </p>
+                <p class="text-md font-medium">info@comfortvitashie.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-6 group">
+              <div
+                class="w-12 h-12 rounded-full border border-sapphire/10 flex items-center justify-center group-hover:bg-honeysuckle transition-all"
+              >
+                <i
+                  class="fa-brands fa-whatsapp text-honeysuckle group-hover:text-white text-xl"
+                ></i>
+              </div>
+              <div>
+                <p
+                  class="text-[9px] uppercase tracking-widest text-sapphire/40 font-bold"
+                >
+                  WhatsApp
+                </p>
+                <p class="text-md font-medium">+233 24 000 0000</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="font-serif text-2xl mb-6 italic">Digital Sanctuary</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <a
+              href="https://youtube.com/@comfortvitashiemusic"
+              target="_blank"
+              class="flex items-center gap-4 hover:translate-x-2 transition-transform"
+            >
+              <i class="fa-brands fa-youtube text-2xl text-honeysuckle"></i>
+              <span class="text-xs uppercase tracking-widest font-bold"
+                >Comfort Vitashie Music</span
+              >
+            </a>
+            <a
+              href="https://www.instagram.com/comfortvitashie"
+              target="_blank"
+              class="flex items-center gap-4 hover:translate-x-2 transition-transform"
+            >
+              <i class="fa-brands fa-instagram text-2xl text-honeysuckle"></i>
+              <span class="text-xs uppercase tracking-widest font-bold"
+                >@comfortvitashie</span
+              >
+            </a>
+            <a
+              href="https://www.facebook.com/share/17kRTFPxxH/"
+              target="_blank"
+              class="flex items-center gap-4 hover:translate-x-2 transition-transform"
+            >
+              <i class="fa-brands fa-facebook-f text-xl text-honeysuckle"></i>
+              <span class="text-xs uppercase tracking-widest font-bold"
+                >Comfort Vitashie</span
+              >
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-8 md:p-12 shadow-2xl shadow-sapphire/10 border border-sapphire/5"
+          data-aos="fade-left"
+        >
+          <form id="whatsappForm" class="space-y-8">
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] uppercase tracking-[0.2em] text-sapphire font-bold"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  required
+                  placeholder="John Doe"
+                  class="pearl-input py-2"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] uppercase tracking-[0.2em] text-sapphire font-bold"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  placeholder="john@example.com"
+                  class="pearl-input py-2"
+                />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] uppercase tracking-[0.2em] text-sapphire font-bold"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  required
+                  placeholder="+233..."
+                  class="pearl-input py-2"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] uppercase tracking-[0.2em] text-sapphire font-bold"
+                  >Proposed Date</label
+                >
+                <input
+                  type="text"
+                  id="date"
+                  placeholder="DD/MM/YYYY"
+                  class="pearl-input py-2"
+                />
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label
+                class="text-[10px] uppercase tracking-[0.2em] text-sapphire font-bold"
+                >Event Location</label
+              >
+              <input
+                type="text"
+                id="location"
+                required
+                placeholder="Accra, Ghana"
+                class="pearl-input py-2"
+              />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label
+                class="text-[10px] uppercase tracking-[0.2em] text-sapphire font-bold"
+                >Detailed Request</label
+              >
+              <textarea
+                id="message"
+                rows="4"
+                required
+                placeholder="Tell us more about the ministry engagement..."
+                class="pearl-input py-2 resize-none"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full py-5 bg-sapphire text-white text-[10px] font-bold tracking-[0.4em] uppercase hover:bg-honeysuckle transition-all duration-500 shadow-lg"
+            >
+              Send Request via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-20 bg-black border-t border-white/5">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-10"
+      >
+        <div
+          class="text-[9px] tracking-[0.4em] text-white/20 uppercase font-bold order-3 md:order-1"
+        >
+          © 2026 Comfort Vitashie Ministries
+        </div>
+        <div
+          class="font-serif text-3xl md:text-4xl tracking-tighter order-1 md:order-2"
+        >
+          C<span class="text-honeysuckle italic">V</span>M
+        </div>
+        <div
+          class="flex gap-8 text-white/40 text-[11px] uppercase tracking-widest font-bold order-2 md:order-3"
+        >
+          <a
+            href="https://www.instagram.com/comfortvitashie"
+            target="_blank"
+            class="hover:text-honeysuckle transition-all"
+          >
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a
+            href="https://youtube.com/@comfortvitashiemusic"
+            target="_blank"
+            class="hover:text-honeysuckle transition-all"
+          >
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/share/17kRTFPxxH/"
+            target="_blank"
+            class="hover:text-honeysuckle transition-all"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+
+      document
+        .getElementById("whatsappForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const myNumber = "233000000000";
+          const msg =
+            `*🕊️ NEW MINISTRY BOOKING*\n\n` +
+            `*Name:* ${document.getElementById("name").value}\n` +
+            `*Email:* ${document.getElementById("email").value}\n` +
+            `*Phone:* ${document.getElementById("phone").value}\n` +
+            `*Date:* ${document.getElementById("date").value}\n` +
+            `*Location:* ${document.getElementById("location").value}\n\n` +
+            `*Message:* ${document.getElementById("message").value}`;
+          window.open(
+            `https://wa.me/${myNumber}?text=${encodeURIComponent(msg)}`,
+            "_blank",
+          );
+        });
+
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => {
+        const isActive = mobileMenu.classList.toggle("active");
+        menuBtn.classList.toggle("burger-active");
+        document.body.style.overflow = isActive ? "hidden" : "auto";
+      });
+    </script>
+  </body>
+</html>

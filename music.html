@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Music | Comfort Vitashie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,900&family=Inter:wght@200;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              azure: "#007FFF",
+              blush: "#FE828C",
+              pearl: "#FBFCF8",
+              honeysuckle: "#D64161",
+              sapphire: "#051A3A",
+              gold: "#D4AF37",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #030712;
+        color: #fbfcf8;
+      }
+      .text-outline-gold {
+        -webkit-text-stroke: 1px rgba(214, 65, 97, 0.3);
+        color: transparent;
+      }
+      .nav-blur {
+        backdrop-filter: blur(15px);
+        background: rgba(3, 7, 18, 0.8);
+      }
+      .gold-thread {
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10L90 90M90 10L10 90' stroke='%23FE828C' stroke-opacity='0.08' fill='none'/%3E%3C/svg%3E");
+      }
+
+      .burger-line {
+        width: 24px;
+        height: 2px;
+        background-color: white;
+        display: block;
+        transition: all 0.3s ease;
+      }
+      .burger-active .line-1 {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .burger-active .line-2 {
+        opacity: 0;
+      }
+      .burger-active .line-3 {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      #mobile-menu {
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+      #mobile-menu.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .video-card:hover img {
+        transform: scale(1.05);
+      }
+      .play-btn-overlay {
+        background: rgba(5, 26, 58, 0.4);
+        backdrop-filter: blur(4px);
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased overflow-x-hidden gold-thread">
+    <nav class="fixed w-full z-[150] nav-blur border-b border-white/5">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-4">
+          <div class="w-8 h-[1px] bg-honeysuckle hidden sm:block"></div>
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img
+              src="images/logo.png"
+              alt="CVM Logo"
+              class="h-10 md:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <span
+              class="text-xl md:text-2xl font-serif font-black tracking-[0.2em] text-white uppercase"
+            >
+              Comfort <span class="text-honeysuckle italic">V.</span>
+            </span>
+          </a>
+        </div>
+
+        <div
+          class="hidden lg:flex items-center space-x-10 text-[10px] uppercase tracking-[0.4em] font-medium text-white/70"
+        >
+          <a href="index.html" class="hover:text-honeysuckle transition-all"
+            >Home</a
+          >
+          <a href="about.html" class="hover:text-honeysuckle transition-all"
+            >The Ministry</a
+          >
+          <a href="music.html" class="text-honeysuckle">My Music</a>
+
+          <a href="gallery.html" class="hover:text-honeysuckle transition-all"
+            >Gallery</a
+          >
+          <a href="connect.html" class="hover:text-honeysuckle transition-all"
+            >Connect</a
+          >
+          <a
+            href="partner.html"
+            class="bg-honeysuckle/10 border border-honeysuckle/40 px-6 py-2 hover:bg-honeysuckle hover:text-white transition-all"
+            >Partner</a
+          >
+        </div>
+
+        <button
+          id="menu-btn"
+          class="lg:hidden flex flex-col gap-[6px] p-2 focus:outline-none z-[200]"
+        >
+          <span class="burger-line line-1"></span>
+          <span class="burger-line line-2"></span>
+          <span class="burger-line line-3"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-sapphire z-[140] flex flex-col items-center justify-center space-y-8"
+    >
+      <a href="index.html" class="text-4xl font-serif italic text-white"
+        >Home</a
+      >
+      <a href="about.html" class="text-4xl font-serif italic text-white"
+        >The Ministry</a
+      >
+      <a href="music.html" class="text-4xl font-serif italic text-honeysuckle"
+        >My Music</a
+      >
+      <a href="gallery.html" class="text-4xl font-serif italic text-white"
+        >Gallery</a
+      >
+      <a href="connect.html" class="text-4xl font-serif italic text-white"
+        >Connect</a
+      >
+      <a
+        href="partner.html"
+        class="text-sm tracking-[0.3em] uppercase text-honeysuckle border border-honeysuckle/30 px-10 py-3"
+        >Partner</a
+      >
+    </div>
+
+    <header class="relative pt-48 pb-20 text-center">
+      <div class="max-w-screen-2xl mx-auto px-6 relative z-10">
+        <h2
+          class="text-honeysuckle font-bold tracking-[0.8em] text-[10px] uppercase mb-4"
+          data-aos="fade-down"
+        >
+          Sacred Sounds
+        </h2>
+        <h1
+          class="font-serif text-6xl md:text-8xl text-white mb-6"
+          data-aos="fade-up"
+        >
+          The <span class="italic text-outline-gold">Discography</span>
+        </h1>
+        <p
+          class="text-white/40 text-[10px] uppercase tracking-[0.4em] font-light"
+        >
+          Experience the Prophetic Sound
+        </p>
+      </div>
+    </header>
+
+    <section class="py-24 bg-white text-sapphire">
+      <div class="max-w-screen-2xl mx-auto px-6 md:px-10">
+        <div
+          class="grid lg:grid-cols-2 gap-16 items-center mb-32"
+          data-aos="fade-up"
+        >
+          <a
+            href="https://youtu.be/d3e5cEMeQW8"
+            target="_blank"
+            class="relative group block overflow-hidden shadow-2xl"
+          >
+            <div class="aspect-video bg-black">
+              <img
+                src="https://img.youtube.com/vi/d3e5cEMeQW8/maxresdefault.jpg"
+                class="w-full h-full object-cover transition duration-1000 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/0 transition-all"
+              >
+                <i
+                  class="fa-solid fa-circle-play text-white text-7xl opacity-80"
+                ></i>
+              </div>
+            </div>
+          </a>
+          <div class="lg:pl-12">
+            <span
+              class="text-honeysuckle font-bold tracking-widest text-xs uppercase"
+              >Featured Video</span
+            >
+            <h2 class="font-serif text-5xl md:text-6xl mt-4 mb-8">
+              Ewe High Life <br /><span class="italic text-sapphire/30"
+                >Praise Medley</span
+              >
+            </h2>
+            <p class="text-sapphire/70 leading-loose mb-10 font-light text-lg">
+              A vibrant celebration of faith through the rhythmic soul of
+              Highlife. This medley brings a refreshing atmosphere of joy and
+              gratitude.
+            </p>
+            <a
+              href="https://youtube.com/@comfortvitashiemusic"
+              target="_blank"
+              class="inline-block px-10 py-4 bg-sapphire text-white text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-honeysuckle transition-all"
+            >
+              Subscribe on YouTube
+            </a>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div class="video-card group" data-aos="fade-up">
+            <a
+              href="https://youtu.be/WkEj_0YR8DU"
+              target="_blank"
+              class="block aspect-video bg-sapphire mb-6 overflow-hidden relative"
+            >
+              <img
+                src="https://img.youtube.com/vi/WkEj_0YR8DU/maxresdefault.jpg"
+                class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition duration-700"
+              />
+              <div
+                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity play-btn-overlay"
+              >
+                <i class="fa-solid fa-play text-white text-4xl"></i>
+              </div>
+            </a>
+            <h4 class="font-serif text-2xl">Spontaneous Worship & Reggae</h4>
+          </div>
+
+          <div class="video-card group" data-aos="fade-up" data-aos-delay="100">
+            <a
+              href="https://youtu.be/irObxwjzKIA"
+              target="_blank"
+              class="block aspect-video bg-sapphire mb-6 overflow-hidden relative"
+            >
+              <img
+                src="https://img.youtube.com/vi/irObxwjzKIA/maxresdefault.jpg"
+                class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition duration-700"
+              />
+              <div
+                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity play-btn-overlay"
+              >
+                <i class="fa-solid fa-play text-white text-4xl"></i>
+              </div>
+            </a>
+            <h4 class="font-serif text-2xl">Awesome Ewe Medley (Akpe)</h4>
+          </div>
+
+          <div class="video-card group" data-aos="fade-up" data-aos-delay="200">
+            <a
+              href="https://youtu.be/M1V4lA6ajzs"
+              target="_blank"
+              class="block aspect-video bg-sapphire mb-6 overflow-hidden relative"
+            >
+              <img
+                src="https://img.youtube.com/vi/M1V4lA6ajzs/maxresdefault.jpg"
+                class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition duration-700"
+              />
+              <div
+                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity play-btn-overlay"
+              >
+                <i class="fa-solid fa-play text-white text-4xl"></i>
+              </div>
+            </a>
+            <h4 class="font-serif text-2xl">Ewe Songs Carry Power</h4>
+          </div>
+
+          <div class="video-card group" data-aos="fade-up">
+            <a
+              href="https://youtu.be/ouTtS4XeRMY"
+              target="_blank"
+              class="block aspect-video bg-sapphire mb-6 overflow-hidden relative"
+            >
+              <img
+                src="https://img.youtube.com/vi/ouTtS4XeRMY/maxresdefault.jpg"
+                class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition duration-700"
+              />
+              <div
+                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity play-btn-overlay"
+              >
+                <i class="fa-solid fa-play text-white text-4xl"></i>
+              </div>
+            </a>
+            <h4 class="font-serif text-2xl">Powerful Ewe Reggae</h4>
+          </div>
+
+          <div
+            class="bg-pearl border border-sapphire/5 p-10 flex flex-col justify-between"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div>
+              <i
+                class="fa-solid fa-microphone-lines text-honeysuckle text-3xl mb-6"
+              ></i>
+              <h4 class="font-serif text-3xl italic mb-4">
+                Unreleased Archives
+              </h4>
+              <p
+                class="text-xs text-sapphire/50 leading-relaxed uppercase tracking-widest"
+              >
+                Access a collection of spontaneous prayer room recordings and
+                chants.
+              </p>
+            </div>
+            <a
+              href="connect.html"
+              class="mt-8 text-xs font-bold border-b border-sapphire w-fit pb-1 hover:text-honeysuckle hover:border-honeysuckle transition-all"
+              >REQUEST ACCESS</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-black border-t border-white/5">
+      <div
+        class="max-w-4xl mx-auto px-6 flex flex-wrap justify-center gap-12 md:gap-24"
+      >
+        <a
+          href="https://youtube.com/@comfortvitashiemusic"
+          target="_blank"
+          class="text-white/20 hover:text-honeysuckle transition-all duration-500"
+        >
+          <i class="fa-brands fa-youtube text-5xl"></i>
+        </a>
+        <a
+          href="https://www.instagram.com/comfortvitashie"
+          target="_blank"
+          class="text-white/20 hover:text-honeysuckle transition-all duration-500"
+        >
+          <i class="fa-brands fa-instagram text-5xl"></i>
+        </a>
+        <a
+          href="https://www.facebook.com/share/17kRTFPxxH/"
+          target="_blank"
+          class="text-white/20 hover:text-honeysuckle transition-all duration-500"
+        >
+          <i class="fa-brands fa-facebook-f text-5xl"></i>
+        </a>
+      </div>
+    </section>
+
+    <footer class="py-16 bg-black border-t border-white/10">
+      <div
+        class="max-w-screen-2xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-10"
+      >
+        <div
+          class="text-[9px] tracking-[0.4em] text-white/20 uppercase font-bold order-3 md:order-1"
+        >
+          © 2026 Comfort Vitashie Ministries
+        </div>
+        <div
+          class="font-serif text-3xl md:text-4xl tracking-tighter order-1 md:order-2"
+        >
+          C<span class="text-honeysuckle italic">V</span>M
+        </div>
+        <div
+          class="flex gap-8 text-white/40 text-[12px] uppercase tracking-widest font-bold order-2 md:order-3"
+        >
+          <a
+            href="https://www.instagram.com/comfortvitashie"
+            target="_blank"
+            class="hover:text-honeysuckle transition-all"
+          >
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/share/17kRTFPxxH/"
+            target="_blank"
+            class="hover:text-honeysuckle transition-all"
+          >
+            <i class="fa-brands fa-facebook-f text-lg"></i>
+          </a>
+          <a
+            href="https://youtube.com/@comfortvitashiemusic"
+            target="_blank"
+            class="hover:text-honeysuckle transition-all"
+          >
+            <i class="fa-brands fa-youtube text-lg"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuBtn.addEventListener("click", () => {
+        const isActive = mobileMenu.classList.toggle("active");
+        menuBtn.classList.toggle("burger-active");
+        document.body.style.overflow = isActive ? "hidden" : "auto";
+      });
+    </script>
+  </body>
+</html>
